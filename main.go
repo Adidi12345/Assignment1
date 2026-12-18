@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/Adidi12345/assignment1/library"
+	"github.com/Adidi12345/assignment1/shapes"
 )
 
 func main() {
@@ -16,6 +17,7 @@ func main() {
 	for {
 		fmt.Println("\n=== Assignment 1 ===")
 		fmt.Println("1. Library")
+		fmt.Println("2. Shapes")
 		fmt.Println("0. Exit")
 		fmt.Print("Choose an option: ")
 
@@ -24,11 +26,13 @@ func main() {
 		switch choice {
 		case "1":
 			runLibraryMenu(reader, lib)
+		case "2":
+			runShapesMenu()
 		case "0":
 			fmt.Println("Goodbye!")
 			return
 		default:
-			fmt.Println("Invalid option. Please choose 1 or 0.")
+			fmt.Println("Invalid option. Please choose 1, 2 or 0.")
 		}
 	}
 }
@@ -122,6 +126,42 @@ func listAvailableBooks(lib *library.Library) {
 	for _, book := range books {
 		fmt.Printf("ID: %s | Title: %s | Author: %s\n",
 			book.ID, book.Title, book.Author)
+	}
+}
+
+func runShapesMenu() {
+	fmt.Println("\n=== Shapes ===")
+
+	var shapesList []shapes.Shape
+
+	shapesList = append(shapesList,
+		shapes.Rectangle{Width: 4, Height: 3},
+		shapes.Circle{Radius: 1},
+		shapes.Square{Side: 2},
+		shapes.Triangle{SideA: 3, SideB: 4, SideC: 5},
+	)
+
+	for _, shape := range shapesList {
+		fmt.Printf("%-11s area: %.2f   perimeter: %.2f\n",
+			getShapeName(shape),
+			shape.Area(),
+			shape.Perimeter(),
+		)
+	}
+}
+
+func getShapeName(shape shapes.Shape) string {
+	switch shape.(type) {
+	case shapes.Rectangle:
+		return "Rectangle"
+	case shapes.Circle:
+		return "Circle"
+	case shapes.Square:
+		return "Square"
+	case shapes.Triangle:
+		return "Triangle"
+	default:
+		return "Unknown"
 	}
 }
 
