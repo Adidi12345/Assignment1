@@ -4,20 +4,24 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 
+	"github.com/Adidi12345/assignment1/company"
 	"github.com/Adidi12345/assignment1/library"
 	"github.com/Adidi12345/assignment1/shapes"
 )
 
 func main() {
 	lib := library.NewLibrary()
+	comp := company.NewCompany()
 	reader := bufio.NewReader(os.Stdin)
 
 	for {
 		fmt.Println("\n=== Assignment 1 ===")
 		fmt.Println("1. Library")
 		fmt.Println("2. Shapes")
+		fmt.Println("3. Company")
 		fmt.Println("0. Exit")
 		fmt.Print("Choose an option: ")
 
@@ -28,11 +32,13 @@ func main() {
 			runLibraryMenu(reader, lib)
 		case "2":
 			runShapesMenu()
+		case "3":
+			runCompanyMenu(reader, comp)
 		case "0":
 			fmt.Println("Goodbye!")
 			return
 		default:
-			fmt.Println("Invalid option. Please choose 1, 2 or 0.")
+			fmt.Println("Invalid option. Please choose 1, 2, 3 or 0.")
 		}
 	}
 }
@@ -123,6 +129,7 @@ func listAvailableBooks(lib *library.Library) {
 	}
 
 	fmt.Println("\nAvailable books:")
+
 	for _, book := range books {
 		fmt.Printf("ID: %s | Title: %s | Author: %s\n",
 			book.ID, book.Title, book.Author)
@@ -162,6 +169,109 @@ func getShapeName(shape shapes.Shape) string {
 		return "Triangle"
 	default:
 		return "Unknown"
+	}
+}
+
+func runCompanyMenu(reader *bufio.Reader, comp *company.Company) {
+	for {
+		fmt.Println("\n=== Company ===")
+		fmt.Println("1. Add full-time employee")
+		fmt.Println("2. Add part-time employee")
+		fmt.Println("3. List employees")
+		fmt.Println("0. Back")
+		fmt.Print("Choose an option: ")
+
+		choice := readLine(reader)
+
+		switch choice {
+		case "1":
+			addFullTimeEmployee(reader, comp)
+		case "2":
+			addPartTimeEmployee(reader, comp)
+		case "3":
+			comp.ListEmployees()
+		case "0":
+			return
+		default:
+			fmt.Println("Invalid option. Please choose 0, 1, 2 or 3.")
+		}
+	}
+}
+
+func addFullTimeEmployee(reader *bufio.Reader, comp *company.Company) {
+	id := readEmployeeID(reader)
+
+	fmt.Print("Name: ")
+	name := readLine(reader)
+
+	fmt.Print("Monthly Salary: ")
+	salary := readFloat(reader)
+
+	employee := company.FullTimeEmployee{
+		ID:            id,
+		Name:          name,
+		MonthlySalary: salary,
+	}
+
+	if err := comp.AddEmployee(id, employee); err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+
+	fmt.Println("Employee added.")
+}
+
+func addPartTimeEmployee(reader *bufio.Reader, comp *company.Company) {
+	id := readEmployeeID(reader)
+
+	fmt.Print("Name: ")
+	name := readLine(reader)
+
+	fmt.Print("Hourly Rate: ")
+	rate := readFloat(reader)
+
+	fmt.Print("Hours Worked: ")
+	hours := readFloat(reader)
+
+	employee := company.PartTimeEmployee{
+		ID:          id,
+		Name:        name,
+		HourlyRate:  rate,
+		HoursWorked: hours,
+	}
+
+	if err := comp.AddEmployee(id, employee); err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+
+	fmt.Println("Employee added.")
+}
+
+func readEmployeeID(reader *bufio.Reader) uint64 {
+	for {
+		fmt.Print("Employee ID: ")
+		value := readLine(reader)
+
+		id, err := strconv.ParseUint(value, 10, 64)
+		if err == nil {
+			return id
+		}
+
+		fmt.Println("Invalid ID. Please enter a positive integer.")
+	}
+}
+
+func readFloat(reader *bufio.Reader) float64 {
+	for {
+		value := readLine(reader)
+
+		number, err := strconv.ParseFloat(value, 64)
+		if err == nil {
+			return number
+		}
+
+		fmt.Print("Invalid number. Try again: ")
 	}
 }
 
