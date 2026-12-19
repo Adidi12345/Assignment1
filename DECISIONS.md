@@ -77,4 +77,9 @@ Nothing found in class.
 
 ### What I changed after the checkpoint
 
-(Write it here after you fix things, then commit.)
+### 5. Checkpoint Reflection
+
+During the week 2 practice on December 18, 2026, my reviewer Nurdaulet checked my understanding of the project. I passed the official checks for the Library, Shapes, and Bank exercises, as well as the main project requirements. I also completed the change race task, where I had to display employees in order. No major problems were found during the review.
+
+After the checkpoint, I continued working on the project. On December 19, I added the Bank account operations and transaction history and connected the Bank menu to the main application. I also improved the project documentation.
+
