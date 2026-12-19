@@ -1,155 +1,170 @@
-# Assignment 1 — Go Basics
+# Go Programming — Assignment 1
 
-Single Go module containing four domain packages (`library`, `shapes`, `company`, `bank`) wired together through an interactive console menu in `main.go`.
+A console-based application developed using **Go (Golang)** for Advanced Programming 1.
 
-- **Module:** `github.com/Adidi12345/assignment1`
-- **Course:** Advanced Programming 1 (Attestation 1, Assignment 1)
+The project demonstrates fundamental Go programming concepts through four independent modules: Library Management, Shapes, Company Management, and Banking.
+
+## Features
+
+### 1. Library Management
+- Add new books.
+- Borrow books.
+- Return borrowed books.
+- Display available books.
+- Prevent duplicate book IDs.
+- Handle invalid operations and missing books.
+
+### 2. Shapes
+- Rectangle
+- Circle
+- Square
+- Triangle
+- Calculate area and perimeter using a common Shape interface.
+
+### 3. Company Management
+- Employee interface.
+- Full-time employees.
+- Part-time employees.
+- Salary and hourly rate calculations.
+- Display employee information.
+
+### 4. Banking System
+- Create a bank account.
+- Deposit money.
+- Withdraw money.
+- Check account balance.
+- View transaction history.
+- Validate transaction amounts.
+- Prevent withdrawals exceeding the available balance.
+
+All banking amounts are displayed in **KZT (Kazakhstani tenge)**.
+
+## Technologies
+
+- **Language:** Go (Golang)
+- **Version:** Compatible with the Go version specified in `go.mod`
+- **Standard Library:** Go built-in packages
+- **Testing:** Go testing package
+- **Version Control:** Git and GitHub
 
 ## Project Structure
 
 ```text
-assignment1/
+Assignment1/
+│
+├── main.go
 ├── go.mod
-├── main.go              # Top-level menu (1 Library, 2 Shapes, 3 Company, 4 Bank, 0 Exit)
+│
 ├── library/
-│   ├── library.go       # Book & Library structs, CRUD/borrow methods
-│   └── library_test.go  # Unit tests for library package
+│   ├── library.go
+│   └── library_test.go
+│
 ├── shapes/
-│   └── shapes.go        # Shape interface + Rectangle, Circle, Square, Triangle
+│   └── shapes.go
+│
 ├── company/
-│   └── company.go       # Employee interface + FullTimeEmployee, PartTimeEmployee, Company
+│   └── company.go
+│
 ├── bank/
-│   └── bank.go          # BankAccount struct, Deposit, Withdraw, transaction history
+│   └── bank.go
+│
 ├── README.md
 ├── DECISIONS.md
 └── AI_USAGE.md
 ```
 
-## How to Run & Verify
+## Getting Started
 
-Run all commands from the `assignment1/` directory:
+### Prerequisites
+
+Install Go on your computer.
+
+Check your installation:
 
 ```bash
-# Run the interactive program
+go version
+```
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Adidi12345/Assignment1.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Assignment1
+```
+
+### Run the Application
+
+```bash
 go run .
+```
 
-# Check for common issues
-go vet ./...
+## Main Menu
 
-# Run unit tests
+After starting the application, the following menu appears:
+
+```text
+=== Assignment 1 ===
+
+1. Library
+2. Shapes
+3. Company
+4. Bank
+0. Exit
+
+Choose an option:
+```
+
+Select a number to open the corresponding module.
+
+## Testing and Code Verification
+
+Run all unit tests:
+
+```bash
 go test ./...
 ```
 
-## Sample Sessions
+Check the code for common errors:
 
-### 1. Library
-
-```text
-=== Assignment 1 ===
-1. Library
-2. Shapes
-3. Company
-4. Bank
-0. Exit
-Choose an option: 1
-
-Library
-1. Add book 2. Borrow 3. Return 4. List available 0. Back
-> 1
-ID: B1
-Title: The Go Programming Language
-Author: Donovan
-Book added.
-> 1
-ID: B1
-Error: book with ID B1 already exists
-> 2
-ID: B7
-Error: book B7 not found
-> 4
-Available books:
-- B1: The Go Programming Language by Donovan
-> 0
-Returning to main menu...
+```bash
+go vet ./...
 ```
 
-### 2. Shapes
+Run the application:
 
-```text
-=== Assignment 1 ===
-1. Library
-2. Shapes
-3. Company
-4. Bank
-0. Exit
-Choose an option: 2
-
-Rectangle | area: 12.00 | perimeter: 14.00
-Circle    | area: 3.14  | perimeter: 6.28
-Square    | area: 4.00  | perimeter: 8.00
-Triangle  | area: 6.00  | perimeter: 12.00
+```bash
+go run .
 ```
 
-### 3. Company
+## Concepts Demonstrated
 
-```text
-=== Assignment 1 ===
-1. Library
-2. Shapes
-3. Company
-4. Bank
-0. Exit
-Choose an option: 3
+This assignment demonstrates several fundamental programming concepts:
 
-Employees:
-[Full-Time] ID: 1 | Name: Alice | Monthly Salary: 500000.00
-[Part-Time] ID: 2 | Name: Bob   | Hourly Rate: 4000.00 | Hours Worked: 20
-```
+- **Structs:** Organizing related data.
+- **Methods:** Defining behavior for custom types.
+- **Interfaces:** Implementing common behavior across different types.
+- **Pointers:** Working with references to data.
+- **Slices:** Managing collections of elements.
+- **Packages:** Organizing code into separate modules.
+- **Error Handling:** Handling invalid input and operations.
+- **Unit Testing:** Verifying application behavior.
 
-### 4. Bank
+## Author
 
-```text
-=== Assignment 1 ===
-1. Library
-2. Shapes
-3. Company
-4. Bank
-0. Exit
-Choose an option: 4
+**Sultonbek Ibrokhimov**
 
-=== Create Bank Account ===
-Account number: 8 776 725 74 55
-Holder name: Sultonbek
+**Group:** SE-2501
 
-=== Bank ===
-Account number: 8 776 725 74 55
-Holder: Sultonbek
-1. Deposit
-2. Withdraw
-3. Balance
-4. Transaction History
-0. Back
-Choose an option: 1
-Enter deposit amount (KZT): 50000
-Successfully deposited 50000.00 KZT
+**Course:** Advanced Programming 1
 
-Choose an option: 2
-Enter withdrawal amount (KZT): 0
-Error: amount must be greater than zero
+**Assignment:** Assignment 1 — Go Basics
 
-Choose an option: 2
-Enter withdrawal amount (KZT): 35000
-Successfully withdrawn 35000.00 KZT
+---
 
-Choose an option: 3
-Current balance: 15000.00 KZT
 
-Choose an option: 4
-
-=== Transaction History ===
-1. Deposit      50000.00 KZT
-2. Withdrawal   35000.00 KZT
-
-Choose an option: 0
-Returning to main menu...
-```
+*Developed as part of the Advanced Programming 1 coursework.*
