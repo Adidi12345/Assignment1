@@ -1,6 +1,9 @@
 package company
 
-import "fmt"
+import (
+	"fmt"
+	"sort"
+)
 
 type Employee interface {
 	GetDetails() string
@@ -59,9 +62,21 @@ func (c *Company) ListEmployees() {
 		return
 	}
 
+	// 1. Собираем все ключи (ID) в слайс
+	ids := make([]uint64, 0, len(c.employees))
+	for id := range c.employees {
+		ids = append(ids, id)
+	}
+
+	// 2. Сортируем слайс по возрастанию
+	sort.Slice(ids, func(i, j int) bool {
+		return ids[i] < ids[j]
+	})
+
 	fmt.Println("\nEmployee List:")
 
-	for _, employee := range c.employees {
-		fmt.Println(employee.GetDetails())
+	// 3. Выводим сотрудников в отсортированном порядке
+	for _, id := range ids {
+		fmt.Println(c.employees[id].GetDetails())
 	}
 }

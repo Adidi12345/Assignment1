@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/Adidi12345/assignment1/bank"
 	"github.com/Adidi12345/assignment1/company"
 	"github.com/Adidi12345/assignment1/library"
 	"github.com/Adidi12345/assignment1/shapes"
@@ -17,11 +18,14 @@ func main() {
 	comp := company.NewCompany()
 	reader := bufio.NewReader(os.Stdin)
 
+	var bankAccount *bank.BankAccount
+
 	for {
 		fmt.Println("\n=== Assignment 1 ===")
 		fmt.Println("1. Library")
 		fmt.Println("2. Shapes")
 		fmt.Println("3. Company")
+		fmt.Println("4. Bank")
 		fmt.Println("0. Exit")
 		fmt.Print("Choose an option: ")
 
@@ -34,13 +38,30 @@ func main() {
 			runShapesMenu()
 		case "3":
 			runCompanyMenu(reader, comp)
+		case "4":
+			if bankAccount == nil {
+				bankAccount = createBankAccount(reader)
+			}
+			bank.Run(reader, bankAccount)
 		case "0":
 			fmt.Println("Goodbye!")
 			return
 		default:
-			fmt.Println("Invalid option. Please choose 1, 2, 3 or 0.")
+			fmt.Println("Invalid option. Please choose 1, 2, 3, 4 or 0.")
 		}
 	}
+}
+
+func createBankAccount(reader *bufio.Reader) *bank.BankAccount {
+	fmt.Println("\n=== Create Bank Account ===")
+
+	fmt.Print("Account number: ")
+	accountNumber := readLine(reader)
+
+	fmt.Print("Holder name: ")
+	holderName := readLine(reader)
+
+	return bank.NewBankAccount(accountNumber, holderName)
 }
 
 func runLibraryMenu(reader *bufio.Reader, lib *library.Library) {

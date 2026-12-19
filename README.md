@@ -1,65 +1,155 @@
-# Assignment 1 – Library (Exercise 1)
+# Assignment 1 — Go Basics
 
-This is an intermediate version containing only Exercise 1: Library Management System.
-The Shapes, Company, and Bank packages are intentionally not included yet.
+Single Go module containing four domain packages (`library`, `shapes`, `company`, `bank`) wired together through an interactive console menu in `main.go`.
 
-## Requirements covered
+- **Module:** `github.com/Adidi12345/assignment1`
+- **Course:** Advanced Programming 1 (Attestation 1, Assignment 1)
 
-- `Book` struct with `ID`, `Title`, `Author`, and `IsBorrowed`.
-- `Library` stores books in `map[string]Book`.
-- `NewLibrary() *Library`.
-- `AddBook`, `BorrowBook`, `ReturnBook`, and `ListAvailableBooks`.
-- Console menu: Add, Borrow, Return, List available, Back.
-- Input validation and error messages for the required edge cases.
+## Project Structure
 
-## Open and run in VS Code
+```text
+assignment1/
+├── go.mod
+├── main.go              # Top-level menu (1 Library, 2 Shapes, 3 Company, 4 Bank, 0 Exit)
+├── library/
+│   ├── library.go       # Book & Library structs, CRUD/borrow methods
+│   └── library_test.go  # Unit tests for library package
+├── shapes/
+│   └── shapes.go        # Shape interface + Rectangle, Circle, Square, Triangle
+├── company/
+│   └── company.go       # Employee interface + FullTimeEmployee, PartTimeEmployee, Company
+├── bank/
+│   └── bank.go          # BankAccount struct, Deposit, Withdraw, transaction history
+├── README.md
+├── DECISIONS.md
+└── AI_USAGE.md
+```
 
-1. Extract the ZIP archive.
-2. In VS Code, choose **File → Open Folder...**.
-3. Select the extracted `assignment1_library` folder.
-4. Open `main.go`.
-5. Use **Run → Start Without Debugging** or the Run button if your Go extension displays it.
+## How to Run & Verify
 
-The project is a Go module. The normal Go command for running it from the project folder is `go run .`.
+Run all commands from the `assignment1/` directory:
 
-## Sample session
+```bash
+# Run the interactive program
+go run .
+
+# Check for common issues
+go vet ./...
+
+# Run unit tests
+go test ./...
+```
+
+## Sample Sessions
+
+### 1. Library
 
 ```text
 === Assignment 1 ===
 1. Library
+2. Shapes
+3. Company
+4. Bank
 0. Exit
 Choose an option: 1
 
-=== Library ===
-1. Add book
-2. Borrow book
-3. Return book
-4. List available books
-0. Back
-Choose an option: 1
+Library
+1. Add book 2. Borrow 3. Return 4. List available 0. Back
+> 1
 ID: B1
 Title: The Go Programming Language
 Author: Donovan
 Book added.
-
-Choose an option: 4
+> 1
+ID: B1
+Error: book with ID B1 already exists
+> 2
+ID: B7
+Error: book B7 not found
+> 4
 Available books:
-ID: B1 | Title: The Go Programming Language | Author: Donovan
-
-Choose an option: 2
-ID: B1
-Book borrowed.
-
-Choose an option: 4
-No available books.
-
-Choose an option: 3
-ID: B1
-Book returned.
+- B1: The Go Programming Language by Donovan
+> 0
+Returning to main menu...
 ```
 
-## Notes
+### 2. Shapes
 
-- Go map iteration order is not guaranteed, so available books are not promised to appear in insertion order.
-- The top-level menu currently contains only Library and Exit because the other three exercises are being added later.
-- This ZIP does not contain the Git history required for the final submission.
+```text
+=== Assignment 1 ===
+1. Library
+2. Shapes
+3. Company
+4. Bank
+0. Exit
+Choose an option: 2
+
+Rectangle | area: 12.00 | perimeter: 14.00
+Circle    | area: 3.14  | perimeter: 6.28
+Square    | area: 4.00  | perimeter: 8.00
+Triangle  | area: 6.00  | perimeter: 12.00
+```
+
+### 3. Company
+
+```text
+=== Assignment 1 ===
+1. Library
+2. Shapes
+3. Company
+4. Bank
+0. Exit
+Choose an option: 3
+
+Employees:
+[Full-Time] ID: 1 | Name: Alice | Monthly Salary: 500000.00
+[Part-Time] ID: 2 | Name: Bob   | Hourly Rate: 4000.00 | Hours Worked: 20
+```
+
+### 4. Bank
+
+```text
+=== Assignment 1 ===
+1. Library
+2. Shapes
+3. Company
+4. Bank
+0. Exit
+Choose an option: 4
+
+=== Create Bank Account ===
+Account number: 8 776 725 74 55
+Holder name: Sultonbek
+
+=== Bank ===
+Account number: 8 776 725 74 55
+Holder: Sultonbek
+1. Deposit
+2. Withdraw
+3. Balance
+4. Transaction History
+0. Back
+Choose an option: 1
+Enter deposit amount (KZT): 50000
+Successfully deposited 50000.00 KZT
+
+Choose an option: 2
+Enter withdrawal amount (KZT): 0
+Error: amount must be greater than zero
+
+Choose an option: 2
+Enter withdrawal amount (KZT): 35000
+Successfully withdrawn 35000.00 KZT
+
+Choose an option: 3
+Current balance: 15000.00 KZT
+
+Choose an option: 4
+
+=== Transaction History ===
+1. Deposit      50000.00 KZT
+2. Withdrawal   35000.00 KZT
+
+Choose an option: 0
+Returning to main menu...
+```
